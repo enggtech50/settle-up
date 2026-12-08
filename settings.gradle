@@ -2,3 +2,4 @@ rootProject.name = 'settleup'
 
 // Shared platform modules (no business rules)
 include 'platform:common'
+include 'platform:observability'
