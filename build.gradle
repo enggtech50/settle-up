@@ -1,0 +1,52 @@
+plugins {
+  id 'org.springframework.boot' version "${springBootVersion}" apply false
+}
+
+// Every leaf project (platform:*, modules:*, apps:*) shares the same Java conventions.
+def javaProjects = subprojects.findAll { it.path.count(':') == 2 }
+
+configure(javaProjects) {
+  apply plugin: 'java-library'
+
+  group = 'com.settleup'
+  version = settleupVersion
+
+  java {
+    toolchain {
+      languageVersion = JavaLanguageVersion.of(25)
+    }
+  }
+
+  repositories {
+    mavenCentral()
+  }
+
+  dependencies {
+    def bootBom = platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    def modulithBom = platform("org.springframework.modulith:spring-modulith-bom:${springModulithVersion}")
+    def testcontainersBom = platform("org.testcontainers:testcontainers-bom:${testcontainersVersion}")
+    api bootBom
+    api modulithBom
+    testImplementation testcontainersBom
+    annotationProcessor bootBom
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+  }
+
+  tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-parameters', '-Xlint:unchecked,deprecation']
+  }
+
+  tasks.named('test') {
+    useJUnitPlatform()
+    // Integration tests use SETTLEUP_TEST_MONGO_URI when set, otherwise Testcontainers (Docker).
+    environment 'SETTLEUP_TEST_MONGO_URI', System.getenv('SETTLEUP_TEST_MONGO_URI') ?: ''
+    testLogging {
+      events 'failed', 'skipped'
+      exceptionFormat 'full'
+    }
+    maxParallelForks = 1
+  }
+}

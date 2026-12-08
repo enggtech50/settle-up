@@ -1,0 +1,11 @@
+description = 'Shared kernel: money, errors, paging, clock. No business rules.'
+dependencies {
+    api 'org.springframework:spring-context'
+    api 'org.springframework:spring-web'
+    api 'jakarta.validation:jakarta.validation-api'
+    api 'org.springframework.data:spring-data-mongodb'
+    api 'org.springframework.modulith:spring-modulith-events-api'
+    api 'org.springframework.modulith:spring-modulith-api'
+    api 'com.fasterxml.jackson.core:jackson-annotations'
+    compileOnly 'jakarta.servlet:jakarta.servlet-api'
+}

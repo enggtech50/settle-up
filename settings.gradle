@@ -1,0 +1,4 @@
+rootProject.name = 'settleup'
+
+// Shared platform modules (no business rules)
+include 'platform:common'
