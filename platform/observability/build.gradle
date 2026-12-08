@@ -1,0 +1,8 @@
+description = 'Audit trail, request correlation and metrics helpers.'
+dependencies {
+    api project(':platform:common')
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'io.micrometer:micrometer-core'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+}
