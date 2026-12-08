@@ -1,0 +1,10 @@
+description = 'Spring Security configuration, session-cookie authentication, CSRF/CORS, rate limiting, idempotency.'
+dependencies {
+    api project(':platform:common')
+    api 'org.springframework.boot:spring-boot-starter-security'
+    implementation project(':platform:observability')
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+}
