@@ -1,0 +1,10 @@
+# Build outputs
+build/
+out/
+.gradle/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
